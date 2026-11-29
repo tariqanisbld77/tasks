@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks | A minimal task manager</title>
+  <meta name="description" content="A clean, minimal task manager built with vanilla JavaScript. Add, edit, filter, search and sort your tasks. Everything is saved in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="app-title-row">
+        <h1 class="app-title">Tasks</h1>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+      <p class="app-subtitle">A minimal task manager. Everything is saved in your browser.</p>
+    </header>
+
+    <!-- Storage / data notice (shown only when needed) -->
+    <div class="notice notice--warn" id="notice" role="status" hidden>
+      <strong id="notice-title"></strong>
+      <span id="notice-text"></span>
+    </div>
+
+    <!-- Add task form -->
+    <form class="add-form" id="add-form" aria-label="Add a new task" novalidate>
+      <div class="form-row">
+        <label for="task-title" class="sr-only">Task title</label>
+        <input
+          type="text"
+          id="task-title"
+          class="input input--title"
+          placeholder="What needs to be done?"
+          maxlength="120"
+          autocomplete="off"
+          aria-describedby="form-error"
+        >
+        <button type="submit" class="btn btn-primary" id="add-btn">Add</button>
+      </div>
+      <div class="form-row form-row--secondary">
+        <label for="task-due" class="field-label">Due date</label>
+        <input type="date" id="task-due" class="input input--date">
+        <label for="task-priority" class="field-label">Priority</label>
+        <select id="task-priority" class="input input--select">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="form-error" id="form-error" role="alert" hidden></div>
+    </form>
+
+    <!-- Toolbar: filters, search, sort -->
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+      <div class="toolbar-right">
+        <label for="search-input" class="sr-only">Search tasks</label>
+        <input type="search" id="search-input" class="input input--search" placeholder="Search…">
+        <label for="sort-select" class="sr-only">Sort tasks</label>
+        <select id="sort-select" class="input input--select input--sort">
+          <option value="newest">Newest</option>
+          <option value="due">Due date</option>
+          <option value="priority">Priority</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Counter + clear completed -->
+    <div class="list-header">
+      <div class="counter" id="counter" aria-live="polite" aria-atomic="true">0 tasks left</div>
+      <button type="button" class="btn btn-ghost btn-sm" id="clear-completed-btn">Clear completed</button>
+    </div>
+
+    <!-- Task list -->
+    <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+
+    <!-- Empty states -->
+    <div class="empty-state" id="empty-state" hidden>
+      <div class="empty-icon" aria-hidden="true">📝</div>
+      <h2 class="empty-title">No tasks yet</h2>
+      <p class="empty-text">Add your first task above to get started.</p>
+    </div>
+    <div class="empty-state" id="empty-filter-state" hidden>
+      <div class="empty-icon" aria-hidden="true">🔎</div>
+      <h2 class="empty-title">No matches</h2>
+      <p class="empty-text" id="empty-filter-text">No tasks match your filter or search.</p>
+      <button type="button" class="btn btn-ghost btn-sm" id="clear-filter-btn">Clear filter and search</button>
+    </div>
+
+    <!-- Undo message -->
+    <div class="undo-toast" id="undo-toast" role="status" aria-live="polite" hidden>
+      <span id="undo-toast-text">Task deleted.</span>
+      <button type="button" class="btn btn-link" id="undo-btn">Undo</button>
+    </div>
+
+    <footer class="app-footer">
+      <p>Built with vanilla HTML, CSS and JavaScript. No frameworks.</p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
